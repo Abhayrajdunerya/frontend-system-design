@@ -1,6 +1,8 @@
+import Layout from "../../components/layout"
+
 const HomePage = () => {
   return (
-    <div>HomePage</div>
+    <Layout>HomePage</Layout>
   )
 }
 
