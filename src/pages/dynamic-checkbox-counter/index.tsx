@@ -1,6 +1,15 @@
 import { useState } from "react";
 import Layout from "../../components/layout";
 
+/**
+ *  Dynamic checkbox counter
+ *  Display 4 checkboxes with different names and a button named selectall
+ *  User can select each checkbox 
+ *  Select all button click will check all checkboxes
+ *  Button should be disabled once all checkboxes are selected.
+ *  Display selected checkboxes count and names in ui
+ */
+
 type CheckboxState = {
   label: string;
   id: string;
@@ -19,27 +28,27 @@ const DynamicCheckboxCounterPage = () => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
   ) => {
-    const {id, checked} = e.target;
+    const { id, checked } = e.target;
     setSelectedIds((prev) => {
-        const next = new Set(prev);
+      const next = new Set(prev);
 
-        if (checked) next.add(id);
-        else next.delete(id);
+      if (checked) next.add(id);
+      else next.delete(id);
 
-        return next;
-    })
+      return next;
+    });
   };
 
-  const allSelected = selectedIds.size === ITEMS.length;;
+  const allSelected = selectedIds.size === ITEMS.length;
 
   const handleAll = () => {
     if (allSelected) setSelectedIds(new Set());
-    else setSelectedIds(new Set(ITEMS.map(item => item.id)))
+    else setSelectedIds(new Set(ITEMS.map((item) => item.id)));
   };
 
   return (
-    <Layout className="">
-      <div className="flex flex-col gap-4">
+    <Layout className="flex flex-col items-center justify-center">
+      <div className="flex flex-col gap-4 w-fit">
         <div className="">Selected: {selectedIds.size}</div>
         {ITEMS.map((item) => (
           <label htmlFor={item.id} className="flex items-center gap-2">

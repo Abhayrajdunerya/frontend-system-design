@@ -1,14 +1,18 @@
+import Sidebar from "../sidebar";
+
 type Props = {
   children?: React.ReactNode;
   className?: string;
 };
 
-const Layout = ({ className, ...props }: Readonly<Props>) => {
+const Layout = ({ className, children }: Readonly<Props>) => {
   return (
-    <div
-      {...props}
-      className={`p-4 min-h-screen flex flex-col gap-4 justify-center items-center ${className}`}
-    />
+    <div className={`min-h-screen ${className}`}>
+      <Sidebar />
+      <div className="flex flex-col gap-4 p-4 ml-60 flex-1">
+        {children}
+      </div>
+    </div>
   );
 };
 
