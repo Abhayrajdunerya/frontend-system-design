@@ -54,6 +54,16 @@ const PostList = ({
   }, [loading, hasMore, loadMore]);
 
   useEffect(() => {
+    if (loading || !hasMore) return;
+
+    const { scrollHeight, clientHeight } = document.documentElement;
+
+    if (scrollHeight <= clientHeight + 100) {
+      loadMore();
+    }
+  }, [posts, loading, hasMore, loadMore]);
+
+  useEffect(() => {
     window.addEventListener("scroll", handleScroll);
 
     return () => {
