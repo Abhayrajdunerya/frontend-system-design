@@ -5,6 +5,7 @@ const NAV_LINKS: { label: string; href: string }[] = [
   { label: "Counter", href: "/counter" },
   { label: "Checkbox Counter", href: "/dynamic-checkbox-counter" },
   { label: "Nested Circle", href: "/nested-circle" },
+  { label: "Infinite Scroll", href: "/infinite-scroll" },
 ];
 
 const Sidebar = () => {
